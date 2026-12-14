@@ -112,6 +112,28 @@ class Servico:
         except discord.HTTPException as e:
             log.warning("Falha ao anunciar: %s", e)
 
+    ICONE_CATEGORIA = {
+        "Fundação": "🏛️", "Construção": "🏗️", "Sobrevivência e economia": "🌾",
+        "Guerra e pólvora": "⚔️", "Mar e expansão": "⛵",
+    }
+
+    async def anunciar_marco(self, guild, nacao, marco, autor_id=None):
+        """Avisa no canal de anúncios que a nação concluiu um marco (sem o print)."""
+        canal = self.canal(guild, "anuncios")
+        if canal is None or marco is None:
+            return
+        icone = self.ICONE_CATEGORIA.get(marco["categoria"], "📜")
+        epico = " ⭐" if marco["pontos"] >= 5 else ""
+        quem = f" (pedido por <@{autor_id}>)" if autor_id else ""
+        try:
+            await canal.send(
+                f"{icone} **{nacao['nome']}** concluiu **{marco['nome']}**{epico}  ·  "
+                f"+{marco['pontos']} pts{quem}",
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
+        except discord.HTTPException as e:
+            log.warning("Falha ao anunciar marco: %s", e)
+
     # ---------- ranking (imagem) ----------
     def ordenar_nacoes(self):
         nacoes = [(n, self.db.pontos(n["id"])) for n in self.db.todas_nacoes()]

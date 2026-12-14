@@ -80,6 +80,25 @@ class Carga(unittest.TestCase):
         self.assertTrue(any("subiu" in (c or "") for c, _ in canais[1].enviadas))
         self.assertTrue(canais[2].enviadas)   # ranking publicado
 
+    def test_anuncio_de_marco(self):
+        async def run():
+            with mock.patch.object(botmod, "BASE", tempfile.mkdtemp()):
+                b = botmod.TKBot(CFG, None)
+            canal = FakeChannel()
+            b.db.kv_set("canal_anuncios", 1)
+            guild = NS(get_channel=lambda i: canal if i == 1 else None)
+            marco = b.svc.marcos["conquistou_um_territorio_inimigo"]
+            await b.svc.anunciar_marco(guild, {"nome": "Aurora"}, marco, 7)
+            await b.svc.anunciar_marco(guild, {"nome": "Aurora"}, None, 7)  # marco inexistente: ignora
+            return canal.enviadas
+        env = asyncio.run(run())
+        self.assertEqual(len(env), 1)
+        txt = env[0][0]
+        self.assertIn("Aurora", txt)
+        self.assertIn("Conquistou um território inimigo", txt)
+        self.assertIn("+5 pts", txt)
+        self.assertIn("⭐", txt)
+
     def test_pedido_view_exige_moderador(self):
         async def run():
             with mock.patch.object(botmod, "BASE", tempfile.mkdtemp()):

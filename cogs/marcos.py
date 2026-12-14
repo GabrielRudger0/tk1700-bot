@@ -71,10 +71,10 @@ class PedidoView(discord.ui.View):
                 )
             if svc.db.marco_feito(nacao["id"], p["marco_id"]):
                 svc.db.fechar_pedido(p["id"], "recusado")
-                await interaction.response.edit_message(
-                    embed=embed_pedido(svc, p, nacao, status="recusado", por="sistema (já concluído)"),
-                    view=None,
-                )
+                emb = embed_pedido(svc, p, nacao, status="recusado", por="sistema (já concluído)")
+                if interaction.message.attachments:
+                    emb.set_image(url=f"attachment://{interaction.message.attachments[0].filename}")
+                await interaction.response.edit_message(embed=emb, view=None)
                 return
             url = interaction.message.jump_url
             svc.db.adicionar_marco(nacao["id"], p["marco_id"], marco["pontos"], interaction.user.id, url)
@@ -82,10 +82,13 @@ class PedidoView(discord.ui.View):
         emb = embed_pedido(
             svc, p, nacao, status="aprovado" if aprovar else "recusado", por=interaction.user.display_name
         )
-        if interaction.message.embeds and interaction.message.embeds[0].image:
-            emb.set_image(url=interaction.message.embeds[0].image.url)
+        # Aponta o embed de novo para o anexo da própria mensagem (attachment://), senão o Discord
+        # mostra o anexo solto e a imagem do embed ao mesmo tempo (imagem duplicada).
+        if interaction.message.attachments:
+            emb.set_image(url=f"attachment://{interaction.message.attachments[0].filename}")
         await interaction.response.edit_message(embed=emb, view=None)
         if aprovar:
+            await svc.anunciar_marco(interaction.guild, nacao, marco, p["autor_id"])
             await svc.recalcular(interaction.guild, nacao)
         # avisa quem pediu (se o DM estiver aberto)
         try:
