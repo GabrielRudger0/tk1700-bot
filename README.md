@@ -36,6 +36,18 @@ Para ligar, dê dois cliques em `iniciar.bat` (ou rode `.venv\Scripts\python bot
 3. Crie um cargo do Discord para cada nação e cadastre com `/nacao criar nome:<nome> cargo:<@cargo>`. Quem tiver aquele cargo passa a pertencer à nação.
 4. Os jogadores usam `/marco registrar` (escolhem o marco, anexam um print) e os moderadores aprovam pelos botões no canal de pedidos.
 
+## Rodar em segundo plano (Windows)
+
+Para o bot ficar ligado sem janela aberta:
+
+| Arquivo | O que faz |
+|---|---|
+| `iniciar_segundo_plano.vbs` | liga o bot escondido (dois cliques). O registro continua em `bot.log` |
+| `parar_bot.bat` | desliga o bot que está em segundo plano |
+| `iniciar_com_o_windows.bat` | cria um atalho na pasta Inicializar: o bot abre sozinho quando você entra no Windows |
+
+Rode o `iniciar.bat` **uma vez** antes, para preparar o ambiente. O bot não deixa abrir duas cópias ao mesmo tempo (a segunda se encerra e avisa no `bot.log`). Segundo plano só vale enquanto o PC estiver ligado e sem suspender; para ficar no ar sempre, use um servidor (VPS).
+
 ## Comandos
 
 | Comando | Quem | O que faz |

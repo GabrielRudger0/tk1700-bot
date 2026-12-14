@@ -1,6 +1,7 @@
 import logging
 import logging.handlers
 import os
+import socket
 import sys
 
 import discord
@@ -20,13 +21,14 @@ def configurar_log():
     fmt = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
     raiz = logging.getLogger()
     raiz.setLevel(logging.INFO)
-    console = logging.StreamHandler()
-    console.setFormatter(fmt)
+    if sys.stderr is not None:  # em segundo plano (pythonw) não há console
+        console = logging.StreamHandler()
+        console.setFormatter(fmt)
+        raiz.addHandler(console)
     arquivo = logging.handlers.RotatingFileHandler(
         os.path.join(BASE, "bot.log"), maxBytes=500_000, backupCount=2, encoding="utf-8"
     )
     arquivo.setFormatter(fmt)
-    raiz.addHandler(console)
     raiz.addHandler(arquivo)
 
 
@@ -77,8 +79,25 @@ class TKBot(commands.Bot):
         await self.wait_until_ready()
 
 
+PORTA_TRAVA = 47213
+_trava = None  # mantém a porta aberta enquanto o bot roda
+
+
+def garantir_instancia_unica():
+    """Impede dois bots ao mesmo tempo (eles responderiam em dobro)."""
+    global _trava
+    t = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        t.bind(("127.0.0.1", PORTA_TRAVA))
+    except OSError:
+        log.error("O bot já está rodando (outra janela ou em segundo plano). Feche o outro antes.")
+        raise SystemExit(1)
+    _trava = t
+
+
 def main():
     configurar_log()
+    garantir_instancia_unica()
     env = os.path.join(BASE, ".env")
     log.info("Python %s | discord.py %s", sys.version.split()[0], discord.__version__)
     log.info("Pasta do bot: %s", BASE)
