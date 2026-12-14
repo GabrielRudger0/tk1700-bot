@@ -12,6 +12,7 @@ if errorlevel 1 goto erropip
 
 :temvenv
 if not exist ".env" goto semenv
+".venv\Scripts\python.exe" -m pip install -q -r requirements.txt
 ".venv\Scripts\python.exe" bot.py
 goto fim
 

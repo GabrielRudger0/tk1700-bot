@@ -9,6 +9,7 @@ from discord.ext import commands, tasks
 from dotenv import load_dotenv
 
 from db import DB
+from ranking_view import RankingMaisView
 from servico import Servico
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -45,6 +46,7 @@ class TKBot(commands.Bot):
     async def setup_hook(self):
         for ext in ("cogs.marcos", "cogs.nacoes", "cogs.moderacao"):
             await self.load_extension(ext)
+        self.add_view(RankingMaisView(self.svc))
         if self.guild_id:
             g = discord.Object(id=self.guild_id)
             self.tree.copy_global_to(guild=g)
@@ -106,6 +108,17 @@ def main():
         bot.run(token, log_handler=None)
     except discord.LoginFailure:
         log.error("Token recusado pelo Discord (incompleto, com espaço ou já resetado).")
+        raise SystemExit(1)
+    except discord.Forbidden as e:
+        if e.code == 50001:
+            log.error(
+                "Sem acesso ao servidor do GUILD_ID. O bot nao foi convidado para esse servidor "
+                "(ou foi sem o escopo 'applications.commands'), ou o GUILD_ID e de outro servidor. "
+                "Convide o bot de novo pelo link do OAuth2 URL Generator com os escopos 'bot' e "
+                "'applications.commands' e confira o GUILD_ID."
+            )
+        else:
+            log.exception("Acesso negado pelo Discord")
         raise SystemExit(1)
     except discord.PrivilegedIntentsRequired:
         log.error("Ligue o 'Server Members Intent' no Developer Portal (aba Bot).")

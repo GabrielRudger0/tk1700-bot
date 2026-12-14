@@ -1,12 +1,15 @@
 """Regras do bot que dependem do Discord: cargos, anúncios e ranking."""
 import logging
+import os
 import time
 
 import discord
 
-from niveis import atualizar_nivel, indice_da_faixa
+import cartao
+from niveis import atualizar_nivel, fracao_progresso, indice_da_faixa
 
 log = logging.getLogger("tk1700")
+PASTA_EMBLEMAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "emblemas")
 
 
 class Servico:
@@ -109,35 +112,56 @@ class Servico:
         except discord.HTTPException as e:
             log.warning("Falha ao anunciar: %s", e)
 
-    # ---------- ranking ----------
-    def texto_ranking(self):
-        linhas = []
+    # ---------- ranking (imagem) ----------
+    def ordenar_nacoes(self):
         nacoes = [(n, self.db.pontos(n["id"])) for n in self.db.todas_nacoes()]
         nacoes.sort(key=lambda x: (-x[1], x[0]["nome"].lower()))
-        for pos, (n, p) in enumerate(nacoes, 1):
-            linhas.append(f"**{pos}.** {self.nome_faixa(n['nivel_idx'])} · **{n['nome']}**: {p} pts")
-        return "\n".join(linhas) or "Nenhuma nação cadastrada ainda."
+        return nacoes
 
-    def embed_ranking(self):
-        return discord.Embed(
-            title="🏆 Ranking das nações", description=self.texto_ranking(), color=0xF1C40F
-        )
+    def caminho_emblema(self, nacao_id):
+        return os.path.join(PASTA_EMBLEMAS, f"{nacao_id}.png")
+
+    def linhas_ranking(self):
+        linhas = []
+        for pos, (n, p) in enumerate(self.ordenar_nacoes(), 1):
+            idx = n["nivel_idx"]
+            ultimo = idx + 1 >= len(self.faixas)
+            proximo = "NÍVEL MÁXIMO" if ultimo else (
+                f"{self.faixas[idx + 1]['nome']}: {p}/{self.faixas[idx + 1]['min']}"
+            )
+            linhas.append(dict(
+                pos=pos, nome=n["nome"], nivel=self.faixas[idx]["nome"], cor=self.faixas[idx]["cor"],
+                pontos=p, frac=fracao_progresso(p, idx, self.faixas), proximo=proximo,
+                emblema=self.caminho_emblema(n["id"]),
+            ))
+        return linhas
+
+    def arquivo_ranking(self, pagina=0):
+        """(discord.File, total de páginas, página efetiva)."""
+        linhas = self.linhas_ranking()
+        paginas = cartao.total_paginas(len(linhas))
+        pagina = max(0, min(pagina, paginas - 1))
+        buf, _ = cartao.desenhar_ranking(linhas, pagina)
+        return discord.File(buf, filename="ranking.png"), paginas, pagina
 
     async def atualizar_ranking(self, guild):
         canal = self.canal(guild, "ranking")
         if canal is None:
             return
-        emb = self.embed_ranking()
+        from ranking_view import RankingMaisView  # evita import circular
+
+        arquivo, paginas, _ = self.arquivo_ranking(0)
+        view = RankingMaisView(self) if paginas > 1 else None
         msg_id = self.db.kv_int("ranking_msg")
         try:
             if msg_id:
                 try:
                     msg = await canal.fetch_message(msg_id)
-                    await msg.edit(embed=emb)
+                    await msg.edit(content=None, embed=None, attachments=[arquivo], view=view)
                     return
                 except discord.NotFound:
-                    pass
-            msg = await canal.send(embed=emb)
+                    arquivo, _, _ = self.arquivo_ranking(0)  # arquivo já foi consumido
+            msg = await canal.send(file=arquivo, view=view)
             self.db.kv_set("ranking_msg", msg.id)
         except discord.HTTPException as e:
             log.warning("Falha ao atualizar ranking: %s", e)

@@ -1,9 +1,14 @@
+import io
+import os
+
 import discord
 from discord import app_commands
 from discord.ext import commands
 
 from cogs.util import autocomplete_nacao
-from niveis import proximo_nivel
+from niveis import barra_progresso, proximo_nivel
+from ranking_view import RankingView
+from servico import PASTA_EMBLEMAS
 
 
 class NacoesCog(commands.Cog):
@@ -58,10 +63,13 @@ class NacoesCog(commands.Cog):
         idx = n["nivel_idx"]
         prox, falta = proximo_nivel(idx, pontos, svc.faixas)
         e = discord.Embed(title=f"{svc.nome_faixa(idx)} · {n['nome']}", color=int(svc.faixas[idx]["cor"][1:], 16))
-        e.add_field(name="Pontos", value=str(pontos))
+        e.add_field(name="Pontos", value=f"**{pontos}**")
         e.add_field(
             name="Próximo nível",
-            value=f"{svc.nome_faixa(idx + 1)}: faltam {falta} pts" if prox else "Nível máximo",
+            value=f"{svc.nome_faixa(idx + 1)}: faltam **{falta}** pts" if prox else "Nível máximo 👑",
+        )
+        e.add_field(
+            name="Progresso", value=f"`{barra_progresso(pontos, idx, svc.faixas)}`", inline=False
         )
         feitos = svc.db.marcos_da_nacao(n["id"])
         if feitos:
@@ -78,9 +86,48 @@ class NacoesCog(commands.Cog):
     async def _ac_rem(self, interaction, atual: str):
         return await autocomplete_nacao(interaction, atual)
 
+    @nacao.command(name="emblema", description="Define a imagem (brasão ou bandeira) da nação no ranking")
+    @app_commands.describe(nome="Nação (vazio = a sua)", imagem="Imagem do brasão ou da bandeira")
+    async def emblema(self, interaction: discord.Interaction, imagem: discord.Attachment, nome: str = None):
+        svc = self.svc
+        if nome:
+            n = svc.db.nacao_por_nome(nome)
+        else:
+            lista = svc.nacao_do_membro(interaction.user)
+            n = lista[0] if lista else None
+        if n is None:
+            return await interaction.response.send_message("Nação não encontrada.", ephemeral=True)
+        eh_da_nacao = any(x["id"] == n["id"] for x in svc.nacao_do_membro(interaction.user))
+        if not (svc.eh_mod(interaction.user) or eh_da_nacao):
+            return await interaction.response.send_message(
+                "Só moderadores ou membros da própria nação podem mudar o emblema.", ephemeral=True
+            )
+        if not (imagem.content_type or "").startswith("image/") or imagem.size > 5_000_000:
+            return await interaction.response.send_message(
+                "Envie uma imagem (PNG ou JPG) de até 5 MB.", ephemeral=True
+            )
+        await interaction.response.defer(ephemeral=True)
+        try:
+            from PIL import Image, ImageOps
+
+            img = Image.open(io.BytesIO(await imagem.read())).convert("RGBA")
+            img = ImageOps.fit(img, (256, 256), Image.LANCZOS)
+            os.makedirs(PASTA_EMBLEMAS, exist_ok=True)
+            img.save(svc.caminho_emblema(n["id"]), "PNG")
+        except Exception:
+            return await interaction.followup.send("Não consegui ler essa imagem.", ephemeral=True)
+        await interaction.followup.send(f"Emblema de **{n['nome']}** atualizado. ✅", ephemeral=True)
+        await svc.atualizar_ranking(interaction.guild)
+
+    @emblema.autocomplete("nome")
+    async def _ac_emb(self, interaction, atual: str):
+        return await autocomplete_nacao(interaction, atual)
+
     @app_commands.command(name="ranking", description="Ranking das nações por pontos")
     async def ranking(self, interaction: discord.Interaction):
-        await interaction.response.send_message(embed=self.svc.embed_ranking())
+        arquivo, paginas, pagina = self.svc.arquivo_ranking(0)
+        view = RankingView(self.svc, interaction.user.id, pagina, paginas) if paginas > 1 else discord.utils.MISSING
+        await interaction.response.send_message(file=arquivo, view=view)
 
 
 async def setup(bot):

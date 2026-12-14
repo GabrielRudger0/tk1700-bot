@@ -12,118 +12,62 @@ Fora do escopo da primeira versão: detectar marcos automaticamente pelo log do 
 
 | Cargo | Pontos | Cor sugerida | Leitura |
 |---|---|---|---|
-| 🌱 Desconhecida | 0–14 | cinza | recém-fundada, ninguém ouviu falar |
-| 🪵 Modesta | 15–34 | marrom | tem base, mas depende de outros |
-| 🏘️ Relevante | 35–64 | verde | economia e defesa funcionando; já é notada |
-| ⚔️ Influente | 65–99 | azul | exército, comércio e alguma expansão |
-| 👑 Potência | 100–139 | roxo | domina uma região e tem alcance no mar |
-| 🌍 Superpotência | 140+ | dourado | domina várias frentes ao mesmo tempo |
+| 🌱 Desconhecida | 0–7 | cinza | recém-fundada, ninguém ouviu falar |
+| 🪵 Modesta | 8–17 | marrom | tem base, mas depende de outros |
+| 🏘️ Relevante | 18–33 | verde | economia e defesa funcionando; já é notada |
+| ⚔️ Influente | 34–51 | azul | exército, comércio e alguma expansão |
+| 👑 Potência | 52–71 | roxo | domina uma região e tem alcance no mar |
+| 🌍 Superpotência | 72+ | dourado | domina várias frentes ao mesmo tempo |
 
-O máximo da lista abaixo é **180 pontos**; Superpotência começa em ~78% disso. Se a lista de marcos mudar, recalcular as faixas.
+O máximo da lista abaixo é **93 pontos**; Superpotência começa em ~77% disso. Se a lista de marcos mudar, recalcular as faixas.
 
 ## 3. Marcos e pontos
 
-Pesos: Fundação 1 · Construção, Sobrevivência, Cultura e Exploração 2 · Guerra e Mar 3 · **Épicos 5**. Cada marco vale **uma vez por nação**.
+Esta é a lista oficial (a mesma do `config.yaml`): 34 marcos, 93 pontos. Pesos: Fundação 1 · Construção e Sobrevivência 2 · Guerra e Mar 3 · **Épicos 5**. Cada marco vale **uma vez por nação**.
 
-### Fundação (1 pt cada, total 5)
-- Escolheu um lugar no mundo
-- Fundou uma facção e comprou o primeiro território (claim)
-- Construiu a sede da facção
-- Contratou os primeiros recrutas
-- Contratou o primeiro trabalhador (Workers)
+### Fundação (total 5)
+- Escolheu um lugar no mundo — 1 pt
+- Fundou uma facção e comprou o primeiro território (claim) — 1 pt
+- Construiu a sede da facção — 1 pt
+- Contratou os primeiros recrutas — 1 pt
+- Contratou o primeiro trabalhador (Workers) — 1 pt
 
-### Construção (2 pts cada, total 42)
-- Construiu uma vila com mais de 5 casas
-- Construiu um forte ou castelo
-- Cercou o território com muralha
-- Ergueu uma torre de vigia
-- Construiu um porto com cais
-- Construiu uma oficina (ferraria, carpintaria ou moinho)
-- Construiu um prédio público (igreja, mercado ou taverna)
-- Decorou a sede com pinturas e estandartes
-- Construiu um farol
-- Ergueu um monumento
-- Construiu uma rota para uma nação
-- Construiu uma ponte sobre um rio ou estreito
-- Construiu uma praça central com poço ou fonte
-- Construiu um moinho de vento funcional
-- Construiu um forte costeiro com canhões apontados para o mar
-- Construiu uma mina com escoras e iluminação
-- Construiu uma fazenda com celeiro e cercados
-- Construiu um estaleiro
-- Construiu uma biblioteca ou arquivo
-- Construiu uma prisão ou masmorra
-- Construiu um cemitério ou mausoléu
+### Construção (total 22)
+- Construiu uma vila com mais de 5 casas — 2 pts
+- Construiu um forte ou castelo — 2 pts
+- Cercou o território com muralha — 2 pts
+- Ergueu uma torre de vigia — 2 pts
+- Construiu um porto com cais — 2 pts
+- Construiu uma oficina (ferraria, carpintaria ou moinho) — 2 pts
+- Construiu um prédio público (igreja, mercado ou taverna) — 2 pts
+- Decorou a sede com pinturas e estandartes — 2 pts
+- Construiu um farol — 2 pts
+- Ergueu um monumento — 2 pts
+- Construiu uma rota para uma nação — 2 pts
 
-### Sobrevivência e economia (2 pts cada, total 20)
-- Criou um rebanho com raça e genética
-- Conservou alimento com sal
-- Comercializou mercadorias com outro jogador
-- Exportou mercadorias para outra facção
-- Montou uma frota pesqueira ou pesqueiro
-- Plantou e colheu uma lavoura de milho
-- Abriu uma taverna e serviu comida e bebida
-- Cobrou imposto ou tributo de alguém
-- Montou um armazém com estoque organizado
-- Fez uma troca de mercadorias entre continentes
+### Sobrevivência e economia (total 8)
+- Criou um rebanho com raça e genética — 2 pts
+- Conservou alimento com sal — 2 pts
+- Comercializou mercadorias com outro jogador — 2 pts
+- Exportou mercadorias para outra facção — 2 pts
 
-### Guerra e pólvora (total 51)
-Épicos (5 pts):
-- Formou um exército de 10 recrutas
-- Conquistou um território inimigo
-- Mediou a paz
-
-Comuns (3 pts):
-- Armou-se com um mosquete
-- Montou um canhão
-- Cercou um território inimigo
-- Venceu um duelo de honra
-- Derrotou um bando de bandidos ou saqueadores
-- Formou uma cavalaria
-- Defendeu o território contra um ataque
-- Equipou um esquadrão inteiro com mosquetes
-- Nomeou um comandante ou general
-- Sofreu um cerco e resistiu
-- Rendeu-se e negociou os termos
-- Condecorou um soldado ou jogador
+### Guerra e pólvora (total 27)
+- Armou-se com um mosquete — 3 pts
+- Montou um canhão — 3 pts
+- Formou um exército de 10 recrutas — 5 pts
+- Cercou um território inimigo — 3 pts
+- Conquistou um território inimigo — 5 pts
+- Mediou a paz — 5 pts
+- Equipou um navio com canhões — 3 pts
 
 ### Mar e expansão (total 31)
-Épicos (5 pts):
-- Cruzou o oceano até outro continente
-- Colonizou/influenciou um local em outro continente
-- Venceu uma batalha naval
-- Venceu um cerco a uma cidade inimiga
-- Venceu um cerco iniciado por uma nação inimiga
-
-Comuns (3 pts):
-- Construiu um navio
-- Mapeou uma ilha nova
-
-### Cultura e diplomacia (total 17)
-Épico (5 pts):
-- Assinou um tratado ou aliança
-
-Comuns (2 pts):
-- Criou o brasão e a bandeira da facção
-- Enviou um embaixador a outra nação
-- Realizou uma festa ou celebração
-- Escreveu a história ou as leis da facção
-- Compôs um hino ou canção da facção
-- Pintou um retrato do líder da facção
-
-### Exploração e descoberta (2 pts cada, total 14)
-- Escalou o pico mais alto do continente
-- Atravessou um deserto
-- Desembarcou numa ilha nunca vista
-- Chegou ao limite do mapa
-- Mapeou um continente inteiro
-- Descobriu um local lendário
-- Alcançou o polo
-
-### A decidir
-- "Sobreviveu a um inverno inteiro" e "Curou uma doença" estavam na lista original e foram retirados pelo dono. Confirmar se voltam (2 pts cada).
-- Marcos de acordo entre jogadores (comércio, tratado, imposto, rendição) precisam de confirmação do outro lado ou de um moderador; o servidor não verifica isso sozinho.
-- Marcos de guerra dependem das regras do servidor: cerco exige 10 recrutas por 10 minutos e o dono do território online (`SiegeRequiresOwnerOnline=true`). Não foi testado se Smallships e Colonial Cannons permitem batalha naval entre navios, nem se o mod Salt conserva comida.
+- Construiu um navio — 3 pts
+- Cruzou o oceano até outro continente — 5 pts
+- Mapeou uma ilha nova — 3 pts
+- Colonizou/influenciou um local em outro continente — 5 pts
+- Venceu uma batalha naval — 5 pts
+- Venceu um cerco a uma cidade inimiga — 5 pts
+- Venceu um cerco iniciado por uma nação inimiga — 5 pts
 
 ## 4. Regras de pontuação
 
@@ -231,12 +175,12 @@ marcos:
 **Níveis de poder das nações**
 Cada marco concluído vale pontos. A soma define o cargo da sua nação.
 
-🌱 **Desconhecida**: 0–14
-🪵 **Modesta**: 15–34
-🏘️ **Relevante**: 35–64
-⚔️ **Influente**: 65–99
-👑 **Potência**: 100–139
-🌍 **Superpotência**: 140+
+🌱 **Desconhecida**: 0–7
+🪵 **Modesta**: 8–17
+🏘️ **Relevante**: 18–33
+⚔️ **Influente**: 34–51
+👑 **Potência**: 52–71
+🌍 **Superpotência**: 72+
 
 Marcos comuns: 1 a 3 pts. Marcos épicos: 5 pts.
 Perder território ou cerco tira pontos.

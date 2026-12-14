@@ -68,8 +68,8 @@ class Carga(unittest.TestCase):
             membro = FakeMember(7, [nacao_role]); membro.guild = guild
             nacao_role.members = [membro]
             nid = db.criar_nacao("Aurora", 50)
-            # 18 pts: Modesta (idx 1)
-            db.adicionar_marco(nid, "x1", 18, 1)
+            # pontos na faixa Modesta (idx 1)
+            db.adicionar_marco(nid, "x1", CFG["faixas"][1]["min"], 1)
             subiu = await svc.recalcular(guild, db.nacao(nid))
             return subiu, db.nacao(nid)["nivel_idx"], [r.id for r in membro.roles], canais
         subiu, idx, roles, canais = asyncio.run(run())

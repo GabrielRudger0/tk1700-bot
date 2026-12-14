@@ -2,7 +2,8 @@ import os, sys, tempfile, time, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import yaml
 from db import DB
-from niveis import atualizar_nivel, indice_da_faixa, proximo_nivel, DIA
+from niveis import atualizar_nivel, fracao_progresso, indice_da_faixa, proximo_nivel, DIA
+import cartao
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = yaml.safe_load(open(os.path.join(BASE, "config.yaml"), encoding="utf-8"))
@@ -11,12 +12,17 @@ F = CFG["faixas"]
 
 class Niveis(unittest.TestCase):
     def test_faixas(self):
-        casos = {0: 0, 14: 0, 15: 1, 34: 1, 35: 2, 64: 2, 65: 3, 99: 3, 100: 4, 139: 4, 140: 5, 999: 5}
-        for p, esperado in casos.items():
-            self.assertEqual(indice_da_faixa(p, F), esperado, p)
+        mins = [f["min"] for f in F]
+        self.assertEqual(mins, sorted(mins))
+        self.assertEqual(mins[0], 0)
+        for i, m in enumerate(mins):
+            self.assertEqual(indice_da_faixa(m, F), i)
+            if m > 0:
+                self.assertEqual(indice_da_faixa(m - 1, F), i - 1)
+        self.assertEqual(indice_da_faixa(9999, F), len(F) - 1)
 
     def test_sobe_na_hora_mesmo_varios_niveis(self):
-        self.assertEqual(atualizar_nivel(0, 100, F, 0, 1000)[0], 4)
+        self.assertEqual(atualizar_nivel(0, F[4]["min"], F, 0, 1000)[0], 4)
 
     def test_cai_um_nivel_por_semana(self):
         agora = 100 * DIA
@@ -28,19 +34,46 @@ class Niveis(unittest.TestCase):
         self.assertEqual(idx3, 3)
 
     def test_proximo(self):
-        prox, falta = proximo_nivel(0, 10, F)
-        self.assertEqual((prox["nome"], falta), ("Modesta", 5))
+        prox, falta = proximo_nivel(0, 3, F)
+        self.assertEqual((prox["nome"], falta), ("Modesta", F[1]["min"] - 3))
         self.assertEqual(proximo_nivel(5, 200, F), (None, 0))
 
 
+class Cartao(unittest.TestCase):
+    def _linhas(self, n):
+        return [dict(pos=i + 1, nome=f"Nação {i}", nivel="Modesta", cor="#8b5a2b", pontos=i,
+                     frac=0.5, proximo="Relevante: 1/18", emblema=None) for i in range(n)]
+
+    def test_paginas(self):
+        self.assertEqual(cartao.total_paginas(0), 1)
+        self.assertEqual(cartao.total_paginas(5), 1)
+        self.assertEqual(cartao.total_paginas(6), 2)
+        self.assertEqual(cartao.total_paginas(11), 3)
+
+    def test_png_valido_e_pagina_fora_do_limite(self):
+        for n in (0, 3, 12):
+            buf, pags = cartao.desenhar_ranking(self._linhas(n), 99)
+            self.assertEqual(buf.read(8), b"\x89PNG\r\n\x1a\n")
+            self.assertGreaterEqual(pags, 1)
+
+    def test_fracao(self):
+        self.assertEqual(fracao_progresso(0, 0, F), 0.0)
+        self.assertEqual(fracao_progresso(F[1]["min"], 0, F), 1.0)
+        self.assertEqual(fracao_progresso(500, len(F) - 1, F), 1.0)
+
+
 class Config(unittest.TestCase):
-    def test_total_180(self):
-        self.assertEqual(sum(m["pontos"] for m in CFG["marcos"]), 180)
+    def test_total_93(self):
+        self.assertEqual(sum(m["pontos"] for m in CFG["marcos"]), 93)
+
+    def test_ultima_faixa_alcancavel(self):
+        total = sum(m["pontos"] for m in CFG["marcos"])
+        self.assertLessEqual(F[-1]["min"], total)
 
     def test_ids_unicos(self):
         ids = [m["id"] for m in CFG["marcos"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), 72)
+        self.assertEqual(len(ids), 34)
 
 
 class Banco(unittest.TestCase):

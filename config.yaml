@@ -7,11 +7,11 @@ regras:
 
 faixas:
   - {nome: "Desconhecida",  emoji: "🌱", min: 0,   cor: "#95a5a6"}
-  - {nome: "Modesta",       emoji: "🪵", min: 15,  cor: "#8b5a2b"}
-  - {nome: "Relevante",     emoji: "🏘️", min: 35,  cor: "#2ecc71"}
-  - {nome: "Influente",     emoji: "⚔️", min: 65,  cor: "#3498db"}
-  - {nome: "Potência",      emoji: "👑", min: 100, cor: "#9b59b6"}
-  - {nome: "Superpotência", emoji: "🌍", min: 140, cor: "#f1c40f"}
+  - {nome: "Modesta",       emoji: "🪵", min: 8,   cor: "#8b5a2b"}
+  - {nome: "Relevante",     emoji: "🏘️", min: 18,  cor: "#2ecc71"}
+  - {nome: "Influente",     emoji: "⚔️", min: 34,  cor: "#3498db"}
+  - {nome: "Potência",      emoji: "👑", min: 52, cor: "#9b59b6"}
+  - {nome: "Superpotência", emoji: "🌍", min: 72, cor: "#f1c40f"}
 
 marcos:
   - {id: escolheu_um_lugar_no_mundo, categoria: "Fundação", nome: "Escolheu um lugar no mundo", pontos: 1}
@@ -30,59 +30,21 @@ marcos:
   - {id: construiu_um_farol, categoria: "Construção", nome: "Construiu um farol", pontos: 2}
   - {id: ergueu_um_monumento, categoria: "Construção", nome: "Ergueu um monumento", pontos: 2}
   - {id: construiu_uma_rota_para_uma_nacao, categoria: "Construção", nome: "Construiu uma rota para uma nação", pontos: 2}
-  - {id: construiu_uma_ponte_sobre_um_rio_ou_estr, categoria: "Construção", nome: "Construiu uma ponte sobre um rio ou estreito", pontos: 2}
-  - {id: construiu_uma_praca_central_com_poco_ou_, categoria: "Construção", nome: "Construiu uma praça central com poço ou fonte", pontos: 2}
-  - {id: construiu_um_moinho_de_vento_funcional, categoria: "Construção", nome: "Construiu um moinho de vento funcional", pontos: 2}
-  - {id: construiu_um_forte_costeiro_com_canhoes_, categoria: "Construção", nome: "Construiu um forte costeiro com canhões apontados para o mar", pontos: 2}
-  - {id: construiu_uma_mina_com_escoras_e_ilumina, categoria: "Construção", nome: "Construiu uma mina com escoras e iluminação", pontos: 2}
-  - {id: construiu_uma_fazenda_com_celeiro_e_cerc, categoria: "Construção", nome: "Construiu uma fazenda com celeiro e cercados", pontos: 2}
-  - {id: construiu_um_estaleiro, categoria: "Construção", nome: "Construiu um estaleiro", pontos: 2}
-  - {id: construiu_uma_biblioteca_ou_arquivo, categoria: "Construção", nome: "Construiu uma biblioteca ou arquivo", pontos: 2}
-  - {id: construiu_uma_prisao_ou_masmorra, categoria: "Construção", nome: "Construiu uma prisão ou masmorra", pontos: 2}
-  - {id: construiu_um_cemiterio_ou_mausoleu, categoria: "Construção", nome: "Construiu um cemitério ou mausoléu", pontos: 2}
   - {id: criou_um_rebanho_com_raca_e_genetica, categoria: "Sobrevivência e economia", nome: "Criou um rebanho com raça e genética", pontos: 2}
   - {id: conservou_alimento_com_sal, categoria: "Sobrevivência e economia", nome: "Conservou alimento com sal", pontos: 2}
   - {id: comercializou_mercadorias_com_outro_joga, categoria: "Sobrevivência e economia", nome: "Comercializou mercadorias com outro jogador", pontos: 2}
   - {id: exportou_mercadorias_para_outra_faccao, categoria: "Sobrevivência e economia", nome: "Exportou mercadorias para outra facção", pontos: 2}
-  - {id: montou_uma_frota_pesqueira_ou_pesqueiro, categoria: "Sobrevivência e economia", nome: "Montou uma frota pesqueira ou pesqueiro", pontos: 2}
-  - {id: plantou_e_colheu_uma_lavoura_de_milho, categoria: "Sobrevivência e economia", nome: "Plantou e colheu uma lavoura de milho", pontos: 2}
-  - {id: abriu_uma_taverna_e_serviu_comida_e_bebi, categoria: "Sobrevivência e economia", nome: "Abriu uma taverna e serviu comida e bebida", pontos: 2}
-  - {id: cobrou_imposto_ou_tributo_de_alguem, categoria: "Sobrevivência e economia", nome: "Cobrou imposto ou tributo de alguém", pontos: 2}
-  - {id: montou_um_armazem_com_estoque_organizado, categoria: "Sobrevivência e economia", nome: "Montou um armazém com estoque organizado", pontos: 2}
-  - {id: fez_uma_troca_de_mercadorias_entre_conti, categoria: "Sobrevivência e economia", nome: "Fez uma troca de mercadorias entre continentes", pontos: 2}
-  - {id: formou_um_exercito_de_10_recrutas, categoria: "Guerra e pólvora", nome: "Formou um exército de 10 recrutas", pontos: 5}
-  - {id: conquistou_um_territorio_inimigo, categoria: "Guerra e pólvora", nome: "Conquistou um território inimigo", pontos: 5}
-  - {id: mediou_a_paz, categoria: "Guerra e pólvora", nome: "Mediou a paz", pontos: 5}
   - {id: armou_se_com_um_mosquete, categoria: "Guerra e pólvora", nome: "Armou-se com um mosquete", pontos: 3}
   - {id: montou_um_canhao, categoria: "Guerra e pólvora", nome: "Montou um canhão", pontos: 3}
+  - {id: formou_um_exercito_de_10_recrutas, categoria: "Guerra e pólvora", nome: "Formou um exército de 10 recrutas", pontos: 5}
   - {id: cercou_um_territorio_inimigo, categoria: "Guerra e pólvora", nome: "Cercou um território inimigo", pontos: 3}
-  - {id: venceu_um_duelo_de_honra, categoria: "Guerra e pólvora", nome: "Venceu um duelo de honra", pontos: 3}
-  - {id: derrotou_um_bando_de_bandidos_ou_saquead, categoria: "Guerra e pólvora", nome: "Derrotou um bando de bandidos ou saqueadores", pontos: 3}
-  - {id: formou_uma_cavalaria, categoria: "Guerra e pólvora", nome: "Formou uma cavalaria", pontos: 3}
-  - {id: defendeu_o_territorio_contra_um_ataque, categoria: "Guerra e pólvora", nome: "Defendeu o território contra um ataque", pontos: 3}
-  - {id: equipou_um_esquadrao_inteiro_com_mosquet, categoria: "Guerra e pólvora", nome: "Equipou um esquadrão inteiro com mosquetes", pontos: 3}
-  - {id: nomeou_um_comandante_ou_general, categoria: "Guerra e pólvora", nome: "Nomeou um comandante ou general", pontos: 3}
-  - {id: sofreu_um_cerco_e_resistiu, categoria: "Guerra e pólvora", nome: "Sofreu um cerco e resistiu", pontos: 3}
-  - {id: rendeu_se_e_negociou_os_termos, categoria: "Guerra e pólvora", nome: "Rendeu-se e negociou os termos", pontos: 3}
-  - {id: condecorou_um_soldado_ou_jogador, categoria: "Guerra e pólvora", nome: "Condecorou um soldado ou jogador", pontos: 3}
+  - {id: conquistou_um_territorio_inimigo, categoria: "Guerra e pólvora", nome: "Conquistou um território inimigo", pontos: 5}
+  - {id: mediou_a_paz, categoria: "Guerra e pólvora", nome: "Mediou a paz", pontos: 5}
+  - {id: equipou_um_navio_com_canhoes, categoria: "Guerra e pólvora", nome: "Equipou um navio com canhões", pontos: 3}
+  - {id: construiu_um_navio, categoria: "Mar e expansão", nome: "Construiu um navio", pontos: 3}
   - {id: cruzou_o_oceano_ate_outro_continente, categoria: "Mar e expansão", nome: "Cruzou o oceano até outro continente", pontos: 5}
+  - {id: mapeou_uma_ilha_nova, categoria: "Mar e expansão", nome: "Mapeou uma ilha nova", pontos: 3}
   - {id: colonizou_influenciou_um_local_em_outro_, categoria: "Mar e expansão", nome: "Colonizou/influenciou um local em outro continente", pontos: 5}
   - {id: venceu_uma_batalha_naval, categoria: "Mar e expansão", nome: "Venceu uma batalha naval", pontos: 5}
   - {id: venceu_um_cerco_a_uma_cidade_inimiga, categoria: "Mar e expansão", nome: "Venceu um cerco a uma cidade inimiga", pontos: 5}
   - {id: venceu_um_cerco_iniciado_por_uma_nacao_i, categoria: "Mar e expansão", nome: "Venceu um cerco iniciado por uma nação inimiga", pontos: 5}
-  - {id: construiu_um_navio, categoria: "Mar e expansão", nome: "Construiu um navio", pontos: 3}
-  - {id: mapeou_uma_ilha_nova, categoria: "Mar e expansão", nome: "Mapeou uma ilha nova", pontos: 3}
-  - {id: assinou_um_tratado_ou_alianca, categoria: "Cultura e diplomacia", nome: "Assinou um tratado ou aliança", pontos: 5}
-  - {id: criou_o_brasao_e_a_bandeira_da_faccao, categoria: "Cultura e diplomacia", nome: "Criou o brasão e a bandeira da facção", pontos: 2}
-  - {id: enviou_um_embaixador_a_outra_nacao, categoria: "Cultura e diplomacia", nome: "Enviou um embaixador a outra nação", pontos: 2}
-  - {id: realizou_uma_festa_ou_celebracao, categoria: "Cultura e diplomacia", nome: "Realizou uma festa ou celebração", pontos: 2}
-  - {id: escreveu_a_historia_ou_as_leis_da_faccao, categoria: "Cultura e diplomacia", nome: "Escreveu a história ou as leis da facção", pontos: 2}
-  - {id: compos_um_hino_ou_cancao_da_faccao, categoria: "Cultura e diplomacia", nome: "Compôs um hino ou canção da facção", pontos: 2}
-  - {id: pintou_um_retrato_do_lider_da_faccao, categoria: "Cultura e diplomacia", nome: "Pintou um retrato do líder da facção", pontos: 2}
-  - {id: escalou_o_pico_mais_alto_do_continente, categoria: "Exploração e descoberta", nome: "Escalou o pico mais alto do continente", pontos: 2}
-  - {id: atravessou_um_deserto, categoria: "Exploração e descoberta", nome: "Atravessou um deserto", pontos: 2}
-  - {id: desembarcou_numa_ilha_nunca_vista, categoria: "Exploração e descoberta", nome: "Desembarcou numa ilha nunca vista", pontos: 2}
-  - {id: chegou_ao_limite_do_mapa, categoria: "Exploração e descoberta", nome: "Chegou ao limite do mapa", pontos: 2}
-  - {id: mapeou_um_continente_inteiro, categoria: "Exploração e descoberta", nome: "Mapeou um continente inteiro", pontos: 2}
-  - {id: descobriu_um_local_lendario, categoria: "Exploração e descoberta", nome: "Descobriu um local lendário", pontos: 2}
-  - {id: alcancou_o_polo, categoria: "Exploração e descoberta", nome: "Alcançou o polo", pontos: 2}
