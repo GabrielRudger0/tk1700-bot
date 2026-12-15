@@ -9,6 +9,7 @@ import yaml
 from discord.ext import commands, tasks
 from dotenv import load_dotenv
 
+from configuracao import carregar_config
 from db import DB
 from ranking_view import RankingMaisView
 from servico import Servico
@@ -48,6 +49,9 @@ class TKBot(commands.Bot):
     async def setup_hook(self):
         for ext in ("cogs.marcos", "cogs.nacoes", "cogs.moderacao"):
             await self.load_extension(ext)
+        mudou = self.db.reaplicar_pontos(self.svc.marcos)
+        if mudou:
+            log.info("Pontos de %d marco(s) gravados foram atualizados pelo config.yaml", mudou)
         self.add_view(RankingMaisView(self.svc))
         if self.guild_id:
             g = discord.Object(id=self.guild_id)
@@ -120,8 +124,11 @@ def main():
     if guild_id and not guild_id.isdigit():
         log.error("GUILD_ID deve ter só números")
         raise SystemExit(1)
-    with open(os.path.join(BASE, "config.yaml"), encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
+    try:
+        cfg = carregar_config(os.path.join(BASE, "config.yaml"))
+    except ValueError as e:
+        log.error("%s", e)
+        raise SystemExit(1)
     bot = TKBot(cfg, int(guild_id) if guild_id else None)
     try:
         bot.run(token, log_handler=None)

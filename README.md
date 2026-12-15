@@ -54,7 +54,7 @@ Rode o `iniciar.bat` **uma vez** antes, para preparar o ambiente. O bot não dei
 |---|---|---|
 | `/setup` | administrador | cria cargos e canais (pode rodar de novo sem duplicar) |
 | `/nacao criar` / `/nacao remover` | moderador | cadastra ou apaga uma nação |
-| `/nacao ver [nome]` | todos | pontos, nível, quanto falta e marcos feitos |
+| `/nacao ver [nome]` | todos | pontos, nível, quanto falta e a tela de conquistas (imagem: dourado = feito, cinza = bloqueado) |
 | `/ranking` | todos | ranking das nações (também fica fixo no canal de ranking) |
 | `/marco registrar` | jogador da nação | pede aprovação de um marco, com print |
 | `/marco desfazer` | moderador | remove um marco aprovado por engano |
@@ -80,3 +80,10 @@ Os testes não conectam ao Discord. O que **não foi testado**: o funcionamento 
 ## Segurança
 
 - O token vive só no `.env`, que está no `.gitignore`. Nunca o cole em chat nem o suba para o GitHub. Se vazar, use **Reset Token** no Developer Portal.
+
+## Marcos v2 (2026-12-15)
+- `config.yaml` agora tem 39 marcos / 149 pts: Construção pesa 4 (obras grandes 6) e há a categoria **Território**, contada em cidades (bloco 3×3 chunks). Faixas: 0 / 13 / 29 / 54 / 83 / 115.
+- Cada marco tem `curto` (até 28 caracteres) para a imagem de conquistas.
+- O bot valida o `config.yaml` ao iniciar (`configuracao.py`) e não sobe se houver erro, dizendo qual.
+- Ao iniciar, `db.reaplicar_pontos` ajusta os pontos já gravados ao config atual (idempotente). Marco que saiu do config mantém os pontos.
+- Detalhes: `design_marcos_v2.md` e `plano_marcos_v2.md`.

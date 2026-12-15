@@ -114,7 +114,7 @@ class Servico:
 
     ICONE_CATEGORIA = {
         "Fundação": "🏛️", "Construção": "🏗️", "Sobrevivência e economia": "🌾",
-        "Guerra e pólvora": "⚔️", "Mar e expansão": "⛵",
+        "Guerra e pólvora": "⚔️", "Mar e expansão": "⛵", "Território": "🗺️",
     }
 
     async def anunciar_marco(self, guild, nacao, marco, autor_id=None):

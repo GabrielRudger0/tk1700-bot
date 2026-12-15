@@ -1,3 +1,4 @@
+import asyncio
 import io
 import os
 
@@ -6,7 +7,8 @@ from discord import app_commands
 from discord.ext import commands
 
 from cogs.util import autocomplete_nacao
-from niveis import barra_progresso, proximo_nivel
+import cartao
+from niveis import barra_progresso, fracao_progresso, proximo_nivel
 from ranking_view import RankingView
 from servico import PASTA_EMBLEMAS
 
@@ -71,12 +73,18 @@ class NacoesCog(commands.Cog):
         e.add_field(
             name="Progresso", value=f"`{barra_progresso(pontos, idx, svc.faixas)}`", inline=False
         )
-        feitos = svc.db.marcos_da_nacao(n["id"])
-        if feitos:
-            nomes = [svc.marcos.get(f["marco_id"], {"nome": f["marco_id"]})["nome"] for f in feitos]
-            txt = "\n".join(f"• {t}" for t in nomes)
-            e.add_field(name=f"Marcos ({len(feitos)})", value=txt[:1000], inline=False)
-        await interaction.response.send_message(embed=e)
+        feitos = {f["marco_id"]: f["data"] for f in svc.db.marcos_da_nacao(n["id"])}
+        prox_txt = (
+            f"Próximo nível: {svc.faixas[idx + 1]['nome']} (faltam {falta} pts)"
+            if prox else "Nível máximo"
+        )
+        await interaction.response.defer()  # a imagem leva um instante para ficar pronta
+        buf = await asyncio.to_thread(
+            cartao.desenhar_marcos, n["nome"], feitos, svc.cfg["marcos"], svc.faixas[idx],
+            pontos, fracao_progresso(pontos, idx, svc.faixas), prox_txt,
+        )
+        e.set_image(url="attachment://marcos.png")
+        return await interaction.followup.send(embed=e, file=discord.File(buf, "marcos.png"))
 
     @ver.autocomplete("nome")
     async def _ac_ver(self, interaction, atual: str):

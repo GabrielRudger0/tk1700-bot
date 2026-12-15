@@ -99,6 +99,32 @@ class Carga(unittest.TestCase):
         self.assertIn("+5 pts", txt)
         self.assertIn("⭐", txt)
 
+    def test_nacao_ver_envia_imagem(self):
+        async def run(com_marcos):
+            with mock.patch.object(botmod, "BASE", tempfile.mkdtemp()):
+                b = botmod.TKBot(CFG, None)
+            from cogs.nacoes import NacoesCog
+            cog = NacoesCog(b)
+            nid = b.db.criar_nacao("Aurora", 50)
+            if com_marcos:
+                for m in CFG["marcos"]:
+                    b.db.adicionar_marco(nid, m["id"], m["pontos"], 1)
+                b.db.adicionar_marco(nid, "marco_que_saiu_do_config", 3, 1)
+            env = {}
+            async def defer(**k): env["defer"] = True
+            async def send(*a, **k): env["send"] = k
+            inter = NS(user=FakeMember(9, []), response=NS(defer=defer, send_message=send),
+                       followup=NS(send=send))
+            await cog.ver.callback(cog, inter, "Aurora")
+            await b.close()
+            return env
+        for com in (False, True):
+            env = asyncio.run(run(com))
+            self.assertTrue(env["defer"])
+            self.assertEqual(env["send"]["file"].filename, "marcos.png")
+            self.assertEqual(env["send"]["embed"].image.url, "attachment://marcos.png")
+            self.assertNotIn("Marcos (", [f.name for f in env["send"]["embed"].fields])
+
     def test_pedido_view_exige_moderador(self):
         async def run():
             with mock.patch.object(botmod, "BASE", tempfile.mkdtemp()):

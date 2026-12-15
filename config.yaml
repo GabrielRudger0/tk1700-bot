@@ -7,44 +7,50 @@ regras:
 
 faixas:
   - {nome: "Desconhecida",  emoji: "🌱", min: 0,   cor: "#95a5a6"}
-  - {nome: "Modesta",       emoji: "🪵", min: 8,   cor: "#8b5a2b"}
-  - {nome: "Relevante",     emoji: "🏘️", min: 18,  cor: "#2ecc71"}
-  - {nome: "Influente",     emoji: "⚔️", min: 34,  cor: "#3498db"}
-  - {nome: "Potência",      emoji: "👑", min: 52, cor: "#9b59b6"}
-  - {nome: "Superpotência", emoji: "🌍", min: 72, cor: "#f1c40f"}
+  - {nome: "Modesta",       emoji: "🪵", min: 13,   cor: "#8b5a2b"}
+  - {nome: "Relevante",     emoji: "🏘️", min: 29,  cor: "#2ecc71"}
+  - {nome: "Influente",     emoji: "⚔️", min: 54,  cor: "#3498db"}
+  - {nome: "Potência",      emoji: "👑", min: 83, cor: "#9b59b6"}
+  - {nome: "Superpotência", emoji: "🌍", min: 115, cor: "#f1c40f"}
 
 marcos:
-  - {id: escolheu_um_lugar_no_mundo, categoria: "Fundação", nome: "Escolheu um lugar no mundo", pontos: 1}
-  - {id: fundou_uma_faccao_e_comprou_o_primeiro_t, categoria: "Fundação", nome: "Fundou uma facção e comprou o primeiro território (claim)", pontos: 1}
-  - {id: construiu_a_sede_da_faccao, categoria: "Fundação", nome: "Construiu a sede da facção", pontos: 1}
-  - {id: contratou_os_primeiros_recrutas, categoria: "Fundação", nome: "Contratou os primeiros recrutas", pontos: 1}
-  - {id: contratou_o_primeiro_trabalhador_workers, categoria: "Fundação", nome: "Contratou o primeiro trabalhador (Workers)", pontos: 1}
-  - {id: construiu_uma_vila_com_mais_de_5_casas, categoria: "Construção", nome: "Construiu uma vila com mais de 5 casas", pontos: 2}
-  - {id: construiu_um_forte_ou_castelo, categoria: "Construção", nome: "Construiu um forte ou castelo", pontos: 2}
-  - {id: cercou_o_territorio_com_muralha, categoria: "Construção", nome: "Cercou o território com muralha", pontos: 2}
-  - {id: ergueu_uma_torre_de_vigia, categoria: "Construção", nome: "Ergueu uma torre de vigia", pontos: 2}
-  - {id: construiu_um_porto_com_cais, categoria: "Construção", nome: "Construiu um porto com cais", pontos: 2}
-  - {id: construiu_uma_oficina_ferraria_carpintar, categoria: "Construção", nome: "Construiu uma oficina (ferraria, carpintaria ou moinho)", pontos: 2}
-  - {id: construiu_um_predio_publico_igreja_merca, categoria: "Construção", nome: "Construiu um prédio público (igreja, mercado ou taverna)", pontos: 2}
-  - {id: decorou_a_sede_com_pinturas_e_estandarte, categoria: "Construção", nome: "Decorou a sede com pinturas e estandartes", pontos: 2}
-  - {id: construiu_um_farol, categoria: "Construção", nome: "Construiu um farol", pontos: 2}
-  - {id: ergueu_um_monumento, categoria: "Construção", nome: "Ergueu um monumento", pontos: 2}
-  - {id: construiu_uma_rota_para_uma_nacao, categoria: "Construção", nome: "Construiu uma rota para uma nação", pontos: 2}
-  - {id: criou_um_rebanho_com_raca_e_genetica, categoria: "Sobrevivência e economia", nome: "Criou um rebanho com raça e genética", pontos: 2}
-  - {id: conservou_alimento_com_sal, categoria: "Sobrevivência e economia", nome: "Conservou alimento com sal", pontos: 2}
-  - {id: comercializou_mercadorias_com_outro_joga, categoria: "Sobrevivência e economia", nome: "Comercializou mercadorias com outro jogador", pontos: 2}
-  - {id: exportou_mercadorias_para_outra_faccao, categoria: "Sobrevivência e economia", nome: "Exportou mercadorias para outra facção", pontos: 2}
-  - {id: armou_se_com_um_mosquete, categoria: "Guerra e pólvora", nome: "Armou-se com um mosquete", pontos: 3}
-  - {id: montou_um_canhao, categoria: "Guerra e pólvora", nome: "Montou um canhão", pontos: 3}
-  - {id: formou_um_exercito_de_10_recrutas, categoria: "Guerra e pólvora", nome: "Formou um exército de 10 recrutas", pontos: 5}
-  - {id: cercou_um_territorio_inimigo, categoria: "Guerra e pólvora", nome: "Cercou um território inimigo", pontos: 3}
-  - {id: conquistou_um_territorio_inimigo, categoria: "Guerra e pólvora", nome: "Conquistou um território inimigo", pontos: 5}
-  - {id: mediou_a_paz, categoria: "Guerra e pólvora", nome: "Mediou a paz", pontos: 5}
-  - {id: equipou_um_navio_com_canhoes, categoria: "Guerra e pólvora", nome: "Equipou um navio com canhões", pontos: 3}
-  - {id: construiu_um_navio, categoria: "Mar e expansão", nome: "Construiu um navio", pontos: 3}
-  - {id: cruzou_o_oceano_ate_outro_continente, categoria: "Mar e expansão", nome: "Cruzou o oceano até outro continente", pontos: 5}
-  - {id: mapeou_uma_ilha_nova, categoria: "Mar e expansão", nome: "Mapeou uma ilha nova", pontos: 3}
-  - {id: colonizou_influenciou_um_local_em_outro_, categoria: "Mar e expansão", nome: "Colonizou/influenciou um local em outro continente", pontos: 5}
-  - {id: venceu_uma_batalha_naval, categoria: "Mar e expansão", nome: "Venceu uma batalha naval", pontos: 5}
-  - {id: venceu_um_cerco_a_uma_cidade_inimiga, categoria: "Mar e expansão", nome: "Venceu um cerco a uma cidade inimiga", pontos: 5}
-  - {id: venceu_um_cerco_iniciado_por_uma_nacao_i, categoria: "Mar e expansão", nome: "Venceu um cerco iniciado por uma nação inimiga", pontos: 5}
+  - {id: escolheu_um_lugar_no_mundo, categoria: "Fundação", nome: "Escolheu um lugar no mundo", curto: "Escolheu um lugar", pontos: 1}
+  - {id: fundou_uma_faccao_e_comprou_o_primeiro_t, categoria: "Fundação", nome: "Fundou uma facção e comprou o primeiro território (claim)", curto: "Fundou a facção (claim)", pontos: 1}
+  - {id: construiu_a_sede_da_faccao, categoria: "Fundação", nome: "Construiu a sede da facção", curto: "Sede da facção", pontos: 1}
+  - {id: contratou_os_primeiros_recrutas, categoria: "Fundação", nome: "Contratou os primeiros recrutas", curto: "Primeiros recrutas", pontos: 1}
+  - {id: contratou_o_primeiro_trabalhador_workers, categoria: "Fundação", nome: "Contratou o primeiro trabalhador (Workers)", curto: "Primeiro trabalhador", pontos: 1}
+  - {id: construiu_uma_vila_com_mais_de_5_casas, categoria: "Construção", nome: "Construiu uma vila com mais de 5 casas", curto: "Vila de 5+ casas", pontos: 4}
+  - {id: construiu_um_forte_ou_castelo, categoria: "Construção", nome: "Construiu um forte ou castelo", curto: "Forte ou castelo", pontos: 6}
+  - {id: cercou_o_territorio_com_muralha, categoria: "Construção", nome: "Cercou o território com muralha", curto: "Muralha no território", pontos: 6}
+  - {id: ergueu_uma_torre_de_vigia, categoria: "Construção", nome: "Ergueu uma torre de vigia", curto: "Torre de vigia", pontos: 4}
+  - {id: construiu_um_porto_com_cais, categoria: "Construção", nome: "Construiu um porto com cais", curto: "Porto com cais", pontos: 6}
+  - {id: construiu_uma_oficina_ferraria_carpintar, categoria: "Construção", nome: "Construiu uma oficina (ferraria, carpintaria ou moinho)", curto: "Oficina", pontos: 4}
+  - {id: construiu_um_predio_publico_igreja_merca, categoria: "Construção", nome: "Construiu um prédio público (igreja, mercado ou taverna)", curto: "Prédio público", pontos: 4}
+  - {id: decorou_a_sede_com_pinturas_e_estandarte, categoria: "Construção", nome: "Decorou a sede com pinturas e estandartes", curto: "Sede decorada", pontos: 4}
+  - {id: construiu_um_farol, categoria: "Construção", nome: "Construiu um farol", curto: "Farol", pontos: 4}
+  - {id: ergueu_um_monumento, categoria: "Construção", nome: "Ergueu um monumento", curto: "Monumento", pontos: 6}
+  - {id: construiu_uma_rota_para_uma_nacao, categoria: "Construção", nome: "Construiu uma rota para uma nação", curto: "Rota para uma nação", pontos: 4}
+  - {id: criou_um_rebanho_com_raca_e_genetica, categoria: "Sobrevivência e economia", nome: "Criou um rebanho com raça e genética", curto: "Rebanho com genética", pontos: 2}
+  - {id: conservou_alimento_com_sal, categoria: "Sobrevivência e economia", nome: "Conservou alimento com sal", curto: "Alimento conservado", pontos: 2}
+  - {id: comercializou_mercadorias_com_outro_joga, categoria: "Sobrevivência e economia", nome: "Comercializou mercadorias com outro jogador", curto: "Comércio com jogador", pontos: 2}
+  - {id: exportou_mercadorias_para_outra_faccao, categoria: "Sobrevivência e economia", nome: "Exportou mercadorias para outra facção", curto: "Exportou mercadorias", pontos: 2}
+  - {id: armou_se_com_um_mosquete, categoria: "Guerra e pólvora", nome: "Armou-se com um mosquete", curto: "Mosquete", pontos: 3}
+  - {id: montou_um_canhao, categoria: "Guerra e pólvora", nome: "Montou um canhão", curto: "Canhão", pontos: 3}
+  - {id: formou_um_exercito_de_10_recrutas, categoria: "Guerra e pólvora", nome: "Formou um exército de 10 recrutas", curto: "Exército de 10 recrutas", pontos: 5}
+  - {id: cercou_um_territorio_inimigo, categoria: "Guerra e pólvora", nome: "Cercou um território inimigo", curto: "Cercou território inimigo", pontos: 3}
+  - {id: conquistou_um_territorio_inimigo, categoria: "Guerra e pólvora", nome: "Conquistou um território inimigo", curto: "Conquistou território", pontos: 5}
+  - {id: mediou_a_paz, categoria: "Guerra e pólvora", nome: "Mediou a paz", curto: "Mediou a paz", pontos: 5}
+  - {id: equipou_um_navio_com_canhoes, categoria: "Guerra e pólvora", nome: "Equipou um navio com canhões", curto: "Navio com canhões", pontos: 3}
+  - {id: construiu_um_navio, categoria: "Mar e expansão", nome: "Construiu um navio", curto: "Construiu um navio", pontos: 3}
+  - {id: cruzou_o_oceano_ate_outro_continente, categoria: "Mar e expansão", nome: "Cruzou o oceano até outro continente", curto: "Cruzou o oceano", pontos: 5}
+  - {id: mapeou_uma_ilha_nova, categoria: "Mar e expansão", nome: "Mapeou uma ilha nova", curto: "Mapeou uma ilha", pontos: 3}
+  - {id: colonizou_influenciou_um_local_em_outro_, categoria: "Mar e expansão", nome: "Colonizou/influenciou um local em outro continente", curto: "Colonizou outro continente", pontos: 5}
+  - {id: venceu_uma_batalha_naval, categoria: "Mar e expansão", nome: "Venceu uma batalha naval", curto: "Batalha naval vencida", pontos: 5}
+  - {id: venceu_um_cerco_a_uma_cidade_inimiga, categoria: "Mar e expansão", nome: "Venceu um cerco a uma cidade inimiga", curto: "Venceu cerco a cidade", pontos: 5}
+  - {id: venceu_um_cerco_iniciado_por_uma_nacao_i, categoria: "Mar e expansão", nome: "Venceu um cerco iniciado por uma nação inimiga", curto: "Venceu cerco inimigo", pontos: 5}
+  # Território: conta em cidades (bloco 3x3 chunks = 1 cidade; 15 esmeraldas/chunk, 64 por bloco). Prova: print do mapa de claims.
+  - {id: territorio_2_cidades, categoria: "Território", nome: "Segunda cidade (2 cidades)", curto: "2 cidades", pontos: 3}
+  - {id: territorio_3_cidades, categoria: "Território", nome: "Pequeno domínio (3 cidades)", curto: "3 cidades", pontos: 4}
+  - {id: territorio_5_cidades, categoria: "Território", nome: "Região (5 cidades)", curto: "5 cidades", pontos: 5}
+  - {id: territorio_8_cidades, categoria: "Território", nome: "Província (8 cidades)", curto: "8 cidades", pontos: 6}
+  - {id: territorio_12_cidades, categoria: "Território", nome: "Grande domínio (12 cidades)", curto: "12 cidades", pontos: 8}

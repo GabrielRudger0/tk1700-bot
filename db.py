@@ -131,6 +131,20 @@ class DB:
         )
         self.con.commit()
 
+    def reaplicar_pontos(self, marcos):
+        """Acerta os pontos já gravados pelo config atual (idempotente).
+        Marco que saiu do config mantém os pontos de quando foi aprovado."""
+        mudou = 0
+        for r in self.con.execute("SELECT id, marco_id, pontos FROM marcos_concluidos").fetchall():
+            m = marcos.get(r["marco_id"])
+            if m is not None and m["pontos"] != r["pontos"]:
+                self.con.execute(
+                    "UPDATE marcos_concluidos SET pontos=? WHERE id=?", (m["pontos"], r["id"])
+                )
+                mudou += 1
+        self.con.commit()
+        return mudou
+
     def remover_marco(self, nacao_id, marco_id):
         cur = self.con.execute(
             "DELETE FROM marcos_concluidos WHERE nacao_id=? AND marco_id=?", (nacao_id, marco_id)

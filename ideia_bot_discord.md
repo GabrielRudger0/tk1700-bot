@@ -12,18 +12,18 @@ Fora do escopo da primeira versão: detectar marcos automaticamente pelo log do 
 
 | Cargo | Pontos | Cor sugerida | Leitura |
 |---|---|---|---|
-| 🌱 Desconhecida | 0–7 | cinza | recém-fundada, ninguém ouviu falar |
-| 🪵 Modesta | 8–17 | marrom | tem base, mas depende de outros |
-| 🏘️ Relevante | 18–33 | verde | economia e defesa funcionando; já é notada |
-| ⚔️ Influente | 34–51 | azul | exército, comércio e alguma expansão |
-| 👑 Potência | 52–71 | roxo | domina uma região e tem alcance no mar |
-| 🌍 Superpotência | 72+ | dourado | domina várias frentes ao mesmo tempo |
+| 🌱 Desconhecida | 0–12 | cinza | recém-fundada, ninguém ouviu falar |
+| 🪵 Modesta | 13–28 | marrom | tem base, mas depende de outros |
+| 🏘️ Relevante | 29–53 | verde | economia e defesa funcionando; já é notada |
+| ⚔️ Influente | 54–82 | azul | exército, comércio e alguma expansão |
+| 👑 Potência | 83–114 | roxo | domina uma região e tem alcance no mar |
+| 🌍 Superpotência | 115+ | dourado | domina várias frentes ao mesmo tempo |
 
-O máximo da lista abaixo é **93 pontos**; Superpotência começa em ~77% disso. Se a lista de marcos mudar, recalcular as faixas.
+O máximo da lista é **149 pontos** (marcos v2, 2026-12-15); Superpotência começa em ~77% disso. Se a lista de marcos mudar, recalcular as faixas.
 
 ## 3. Marcos e pontos
 
-Esta é a lista oficial (a mesma do `config.yaml`): 34 marcos, 93 pontos. Pesos: Fundação 1 · Construção e Sobrevivência 2 · Guerra e Mar 3 · **Épicos 5**. Cada marco vale **uma vez por nação**.
+Esta é a lista oficial (a mesma do `config.yaml`): 39 marcos, 149 pontos (v2). Pesos: Fundação 1 · Sobrevivência 2 · **Construção 4 (obras grandes 6)** · Guerra e Mar 3 a 5 · **Território 3 a 8 (por cidade: bloco 3×3 chunks)**. A lista abaixo é a original; a vigente está no `config.yaml` e em `design_marcos_v2.md`. Cada marco vale **uma vez por nação**.
 
 ### Fundação (total 5)
 - Escolheu um lugar no mundo — 1 pt
@@ -175,14 +175,14 @@ marcos:
 **Níveis de poder das nações**
 Cada marco concluído vale pontos. A soma define o cargo da sua nação.
 
-🌱 **Desconhecida**: 0–7
-🪵 **Modesta**: 8–17
-🏘️ **Relevante**: 18–33
-⚔️ **Influente**: 34–51
-👑 **Potência**: 52–71
-🌍 **Superpotência**: 72+
+🌱 **Desconhecida**: 0–12
+🪵 **Modesta**: 13–28
+🏘️ **Relevante**: 29–53
+⚔️ **Influente**: 54–82
+👑 **Potência**: 83–114
+🌍 **Superpotência**: 115+
 
-Marcos comuns: 1 a 3 pts. Marcos épicos: 5 pts.
+Marcos: 1 a 8 pts. Construções valem 4 a 6 pts; território conta por cidade (3×3 chunks).
 Perder território ou cerco tira pontos.
 ```
 

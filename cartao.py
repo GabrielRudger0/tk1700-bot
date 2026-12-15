@@ -137,3 +137,140 @@ def desenhar_ranking(linhas, pagina, titulo="Ranking das Nações"):
     img.save(buf, "PNG")
     buf.seek(0)
     return buf, paginas
+
+
+# ---------------------------------------------------------------------------
+# Tela de conquistas da nação (marcos concluídos x bloqueados)
+# ---------------------------------------------------------------------------
+M_MARGEM = 25
+M_COLUNAS = 5
+M_GAP = 10
+M_LARG_Q = (LARGURA - 2 * M_MARGEM - (M_COLUNAS - 1) * M_GAP) // M_COLUNAS
+M_ALT_Q = 84
+M_ALT_TOPO = 150
+M_ALT_SECAO = 40
+M_ESPACO_SECAO = 14
+
+OURO = (212, 175, 55)
+OURO_ESCURO = (92, 70, 14)
+CINZA_Q = (38, 48, 62)
+CINZA_BORDA = (62, 74, 92)
+CINZA_TEXTO = (128, 142, 160)
+
+COR_CATEGORIA = {
+    "Fundação": (230, 126, 34),
+    "Construção": (241, 196, 15),
+    "Sobrevivência e economia": (46, 204, 113),
+    "Guerra e pólvora": (231, 76, 60),
+    "Mar e expansão": (52, 152, 219),
+    "Território": (155, 89, 182),
+}
+_COR_EXTRA = (149, 165, 166)
+
+
+def _secoes(marcos, concluidos):
+    """Agrupa os marcos por categoria na ordem do config.
+    Devolve [(categoria, [(marco, concluido_em|None), ...]), ...]."""
+    ordem, grupos = [], {}
+    for m in marcos:
+        if m["categoria"] not in grupos:
+            grupos[m["categoria"]] = []
+            ordem.append(m["categoria"])
+        grupos[m["categoria"]].append((m, concluidos.get(m["id"])))
+    return [(c, grupos[c]) for c in ordem]
+
+
+def contar_quadrinhos(marcos, concluidos):
+    """(dourados, cinzas) que a imagem vai mostrar."""
+    ouro = sum(1 for m in marcos if concluidos.get(m["id"]) is not None)
+    return ouro, len(marcos) - ouro
+
+
+def _quebrar(draw, texto, fnt, largura, max_linhas=2):
+    linhas, atual = [], ""
+    for palavra in texto.split():
+        teste = (atual + " " + palavra).strip()
+        if atual and draw.textlength(teste, font=fnt) > largura:
+            linhas.append(atual)
+            atual = palavra
+        else:
+            atual = teste
+    if atual:
+        linhas.append(atual)
+    if len(linhas) > max_linhas:
+        linhas = linhas[:max_linhas]
+        linhas[-1] = linhas[-1] + "…"
+    return [_cortar(draw, ln, fnt, largura) for ln in linhas] or [""]
+
+
+def desenhar_marcos(nome_nacao, concluidos, marcos, faixa, pontos, frac, proximo_txt):
+    """PNG com todos os marcos da nação: dourado = concluído (com data), cinza = bloqueado.
+    concluidos: {marco_id: timestamp}. Marcos gravados que não existem mais no config são ignorados."""
+    secoes = _secoes(marcos, concluidos)
+    altura = M_ALT_TOPO
+    for _, itens in secoes:
+        linhas = -(-len(itens) // M_COLUNAS)
+        altura += M_ALT_SECAO + linhas * (M_ALT_Q + M_GAP) + M_ESPACO_SECAO
+    altura += 20
+
+    img = Image.new("RGB", (LARGURA, altura), FUNDO)
+    d = ImageDraw.Draw(img)
+
+    # cabeçalho
+    d.rectangle((0, 0, LARGURA, M_ALT_TOPO - 10), fill=TOPO)
+    cor_faixa = hex_rgb(faixa["cor"])
+    d.text((M_MARGEM, 14), "TOTALEN KRIEG 1700", font=fonte(15, True), fill=OURO)
+    d.text((M_MARGEM, 36), _cortar(d, nome_nacao, fonte(34, True), LARGURA - 2 * M_MARGEM - 240),
+           font=fonte(34, True), fill=TEXTO)
+    d.text((LARGURA - M_MARGEM, 22), faixa["nome"], font=fonte(26, True), fill=cor_faixa, anchor="ra")
+    d.text((LARGURA - M_MARGEM, 56), f"{pontos} pts", font=fonte(22, True), fill=TEXTO, anchor="ra")
+    ouro, _ = contar_quadrinhos(marcos, concluidos)
+    # barra de progresso
+    bx0, bx1, by = M_MARGEM, LARGURA - M_MARGEM, 100
+    d.rounded_rectangle((bx0, by, bx1, by + 14), radius=7, fill=BARRA_FUNDO)
+    largura_cheia = int((bx1 - bx0) * max(0.0, min(1.0, frac)))
+    if largura_cheia >= 14:
+        d.rounded_rectangle((bx0, by, bx0 + largura_cheia, by + 14), radius=7, fill=cor_faixa)
+    d.text((bx0, by + 20), _cortar(d, proximo_txt, fonte(14), 560), font=fonte(14), fill=TEXTO_SUAVE)
+    d.text((bx1, by + 20), f"{ouro} de {len(marcos)} marcos", font=fonte(14, True),
+           fill=OURO, anchor="ra")
+
+    # seções
+    y = M_ALT_TOPO
+    f_cat, f_nome, f_peq = fonte(17, True), fonte(15, True), fonte(13)
+    f_pts = fonte(14, True)
+    for categoria, itens in secoes:
+        cor = COR_CATEGORIA.get(categoria, _COR_EXTRA)
+        ganhos = sum(m["pontos"] for m, quando in itens if quando is not None)
+        possiveis = sum(m["pontos"] for m, _ in itens)
+        feitos = sum(1 for _, quando in itens if quando is not None)
+        d.rounded_rectangle((M_MARGEM, y + 4, M_MARGEM + 28, y + 32), radius=6, fill=cor)
+        d.text((M_MARGEM + 14, y + 18), categoria[:1].upper(), font=fonte(17, True),
+               fill=(20, 20, 20), anchor="mm")
+        d.text((M_MARGEM + 40, y + 18), categoria, font=f_cat, fill=TEXTO, anchor="lm")
+        d.text((LARGURA - M_MARGEM, y + 18), f"{feitos}/{len(itens)} · {ganhos} de {possiveis} pts",
+               font=f_peq, fill=TEXTO_SUAVE, anchor="rm")
+        y += M_ALT_SECAO
+        for i, (m, quando) in enumerate(itens):
+            col, lin = i % M_COLUNAS, i // M_COLUNAS
+            x0 = M_MARGEM + col * (M_LARG_Q + M_GAP)
+            y0 = y + lin * (M_ALT_Q + M_GAP)
+            feito = quando is not None
+            fundo = OURO if feito else CINZA_Q
+            borda = (245, 214, 110) if feito else CINZA_BORDA
+            txt = OURO_ESCURO if feito else CINZA_TEXTO
+            titulo = (30, 22, 4) if feito else CINZA_TEXTO
+            d.rounded_rectangle((x0, y0, x0 + M_LARG_Q, y0 + M_ALT_Q), radius=10, fill=fundo,
+                                outline=borda, width=2)
+            d.rectangle((x0 + 10, y0 + 6, x0 + 10 + 22, y0 + 9), fill=cor if not feito else OURO_ESCURO)
+            for k, ln in enumerate(_quebrar(d, m["curto"], f_nome, M_LARG_Q - 20)):
+                d.text((x0 + 10, y0 + 14 + k * 19), ln, font=f_nome, fill=titulo)
+            d.text((x0 + 10, y0 + M_ALT_Q - 12), f"{m['pontos']} pt" + ("" if m["pontos"] == 1 else "s"), font=f_pts, fill=txt, anchor="ls")
+            rotulo = datetime.fromtimestamp(quando).strftime("%d/%m/%y") if feito else "bloqueado"
+            d.text((x0 + M_LARG_Q - 10, y0 + M_ALT_Q - 12), rotulo, font=f_peq, fill=txt, anchor="rs")
+        y += -(-len(itens) // M_COLUNAS) * (M_ALT_Q + M_GAP) + M_ESPACO_SECAO
+
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    buf.seek(0)
+    return buf
